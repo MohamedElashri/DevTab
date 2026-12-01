@@ -1,0 +1,2 @@
+option('browsers', type: 'array', choices: ['firefox', 'chrome'], value: ['firefox', 'chrome'],
+       description: 'Browser extensions to build')

@@ -39,17 +39,21 @@ The key setup and Reddit card show when Redlisten rejects a key, denies feed acc
 
 ## Build from source
 
-Requires Node >= 22, npm, and `zip` for packaging. See `make help` for all tasks.
+Install Meson 1.3+, Ninja, Node >= 22, npm, and `zip` for packaging.
 
 ```bash
-make install
-make test
-make package
+meson setup build-meson
+meson compile -C build-meson setup
+meson compile -C build-meson
+meson test -C build-meson --print-errorlogs
+meson compile -C build-meson package-firefox package-chrome
 ```
 
-`make package` builds both browsers and creates `firefox_extension.zip` and
-`chrome_extension.zip` in the project root. Upload each ZIP manually to its store.
-Neither local commands nor CI submit or publish anything.
+Meson builds unpacked extensions in `build-meson/firefox/` and
+`build-meson/chrome/`. Use `-Dbrowsers=firefox` or `-Dbrowsers=chrome` to build
+only the browser you use. The optional package targets put the two ZIPs
+in `build-meson/`. Upload each ZIP manually to its store. The Make and npm
+commands below use the original output directories.
 
 | Task | Make | npm | Output |
 | --- | --- | --- | --- |
@@ -72,10 +76,10 @@ builds; use `npm run package:firefox` to also create its ZIP. The legacy
 
 ## Test locally
 
-- **Chrome:** open `chrome://extensions`, enable Developer mode, click **Load
-  unpacked**, and select `dist/chrome/`. Open a new tab to use DevTab.
-- **Firefox:** open `about:debugging#/runtime/this-firefox`, click **Load Temporary
-  Add-on**, and select `dist/firefox/manifest.json`. Open a new tab and grant feed
+- **Chrome.** Open `chrome://extensions`, enable Developer mode, click **Load
+  unpacked**, and select `build-meson/chrome/`. Open a new tab to use DevTab.
+- **Firefox.** Open `about:debugging#/runtime/this-firefox`, click **Load Temporary
+  Add-on**, and select `build-meson/firefox/manifest.json`. Open a new tab and grant feed
   permissions if prompted. This temporary installation ends when Firefox closes.
 
 After rebuilding, reload the extension in the browser's extension management page
