@@ -97,6 +97,8 @@ export type CardSettingsType = {
   language?: string
   sortBy: string
   dateRange?: string
+  feed?: string
+  advisoryPackages?: string[]
 }
 
 export type Option = {

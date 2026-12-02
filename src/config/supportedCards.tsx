@@ -1,6 +1,7 @@
-import { FaReddit } from 'src/components/Elements/Icons'
+import { AiOutlineCode, BsFillShieldLockFill, FaMicrochip, FaReddit, RiFileDownloadFill } from 'src/components/Elements/Icons'
 import { SiGithub, SiProducthunt, SiYcombinator } from 'src/components/Elements/Icons'
 import LobstersIcon from 'src/assets/icon_lobsters.png'
+import { DEVELOPER_FEEDS, GITHUB_ADVISORIES_SOURCE } from 'src/features/cards/config/developerFeeds'
 import { SupportedCardType } from 'src/types'
 import { lazyImport } from 'src/utils/lazyImport'
 const { GithubCard } = lazyImport(() => import('src/features/cards'), 'GithubCard')
@@ -8,6 +9,14 @@ const { HackernewsCard } = lazyImport(() => import('src/features/cards'), 'Hacke
 const { LobstersCard } = lazyImport(() => import('src/features/cards'), 'LobstersCard')
 const { ProductHuntCard } = lazyImport(() => import('src/features/cards'), 'ProductHuntCard')
 const { RedditCard } = lazyImport(() => import('src/features/cards'), 'RedditCard')
+const { DeveloperFeedCard } = lazyImport(() => import('src/features/cards'), 'DeveloperFeedCard')
+
+const developerFeedIcons: Record<string, React.ReactNode> = {
+  'feed:homebrew': <RiFileDownloadFill />,
+  [GITHUB_ADVISORIES_SOURCE]: <BsFillShieldLockFill />,
+  'feed:arxiv': <FaMicrochip />,
+  'feed:terminal-trove': <AiOutlineCode />,
+}
 
 export const SUPPORTED_CARDS: SupportedCardType[] = [
   {
@@ -55,4 +64,13 @@ export const SUPPORTED_CARDS: SupportedCardType[] = [
     link: 'https://lobste.rs/',
     type: 'supported',
   },
+  ...Object.entries(DEVELOPER_FEEDS).map(([value, { label, link }]): SupportedCardType => ({
+    value,
+    analyticsTag: value,
+    label,
+    link,
+    type: 'supported',
+    component: DeveloperFeedCard,
+    icon: developerFeedIcons[value],
+  })),
 ]

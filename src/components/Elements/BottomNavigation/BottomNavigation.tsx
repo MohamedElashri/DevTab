@@ -20,6 +20,8 @@ export const BottomNavigation = ({ selectedCard, setSelectedCard }: BottomNaviga
         return (
           <button
             key={card.name}
+            aria-label={constantCard?.label ?? card.name}
+            aria-pressed={selectedCard?.name === card.name}
             className={
               'navigationItem ' + (selectedCard && selectedCard.name === card.name ? 'active' : '')
             }

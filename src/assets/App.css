@@ -40,6 +40,30 @@ a {
   padding: 16px;
 }
 
+.developerFeedNotice {
+  flex-shrink: 0;
+  scroll-snap-align: start;
+}
+
+.developerFeedNotice p {
+  margin: 0 0 8px;
+}
+
+.developerFeedChoice {
+  padding: 4px 16px 8px;
+  display: grid;
+  gap: 4px;
+}
+
+.developerFeedChoice select {
+  color: var(--primary-text-color);
+  background-color: var(--card-background-color);
+  border: 1px solid var(--card-border-color);
+  border-radius: 6px;
+  padding: 5px 8px;
+  font: inherit;
+}
+
 .redditNotice {
   margin: auto;
   max-width: 29ch;
