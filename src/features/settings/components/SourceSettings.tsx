@@ -5,8 +5,10 @@ import { SettingsContentLayout } from 'src/components/Layout/SettingsContentLayo
 import { SUPPORTED_CARDS } from 'src/config/supportedCards'
 import { DEFAULT_REDDIT_POST_LIMIT, normalizeRedditPostLimit, REDDIT_POST_LIMITS } from 'src/features/cards/api/redditFeed'
 import { RedlistenKeyForm } from 'src/features/cards/components/redditCard/RedlistenKeyForm'
+import { GITHUB_ADVISORIES_SOURCE } from 'src/features/cards/config/developerFeeds'
 import { useUserPreferences } from 'src/stores/preferences'
-import { Option, SelectedCard } from 'src/types'
+import { Option } from 'src/types'
+import { AdvisoryPackageSettings } from './AdvisoryPackageSettings'
 import { RssSetting } from './RssSetting'
 
 export const SourceSettings = () => {
@@ -79,29 +81,19 @@ export const SourceSettings = () => {
           onRemove={(option) => {
             setConfirmDelete({ showModal: true, option: option })
           }}
-          onChange={(changes, selectedChips) => {
-            const selectedValues = selectedChips.map((chip) => chip.value)
-
-            const cards = selectedValues
-              .map((source, index) => {
-                const card = [...SUPPORTED_CARDS, ...userCustomCards].find(
-                  (sc) => sc.value === source
-                )
-
-                if (card) {
-                  return {
-                    id: index,
-                    name: source,
-                    type: card.type,
-                  }
-                }
-                return null
-              })
-              .filter(Boolean) as SelectedCard[]
-
-            setCards(cards)
+          onChange={({ option, action }) => {
+            const name = option.value
+            if (action === 'REMOVE') {
+              setCards(cards.filter((card) => card.name !== name).map((card, id) => ({ ...card, id })))
+              return
+            }
+            const source = [...SUPPORTED_CARDS, ...userCustomCards].find((card) => card.value === name)
+            if (source && !cards.some((card) => card.name === name)) {
+              setCards([...cards, { id: cards.length, name, type: source.type }])
+            }
           }}
         />
+        {cards.some((card) => card.name === GITHUB_ADVISORIES_SOURCE) && <AdvisoryPackageSettings />}
         <div className="settingRow">
           <p className="settingTitle">Reddit via Redlisten</p>
           <div className="settingContent">

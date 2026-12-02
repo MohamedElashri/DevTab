@@ -131,7 +131,7 @@ source:
 		package.json package-lock.json \
 		index.html README.md CHANGELOG.md vite.config.mjs \
 		tsconfig.json tsconfig.node.json \
-		Makefile .npmrc .nvmrc eslint.config.mjs \
+		Makefile meson.build meson_options.txt .npmrc .nvmrc eslint.config.mjs \
 		-x "*.DS_Store" -x "*/node_modules/*"
 	@echo "✅  Source archive: $(SOURCE_ZIP)"
 

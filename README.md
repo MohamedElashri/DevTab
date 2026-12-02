@@ -11,6 +11,7 @@ A private, focused developer news page for your browser's new tab. No tracking, 
 ## Features
 
 - News from GitHub, Hacker News, Lobsters, Product Hunt, and your own RSS feeds
+- Optional Homebrew, GitHub Advisory Database, arXiv, and Terminal Trove cards
 - The Reddit card builds a combined feed from your followed topics via [Redlisten](#follow-reddit).
 - Tag filters and card controls to organize feeds your way
 - Bookmarks, read state, and preferences saved locally across sessions
@@ -24,6 +25,18 @@ A private, focused developer news page for your browser's new tab. No tracking, 
 [![Chrome — Get the extension](https://img.shields.io/badge/Chrome-Get_the_extension-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/devtab/bohcncbmpdonbeamifbibleeghmbdece)
 
 To test a local build, follow the [local installation instructions](#test-locally).
+
+## Follow developer feeds
+
+Enable the cards under **Settings → Sources**. If a card asks for site access, select
+**Allow feed access** on the card. DevTab connects directly to the feed provider.
+
+- **Homebrew** shows new formulae. Use the card’s **Packages** menu to switch to new casks.
+- **GitHub Advisory Database** shows recent GitHub-reviewed advisories. Choose an ecosystem in
+  the card menu or save a comma-separated package filter under **Settings → Sources**.
+- **arXiv** starts with Software Engineering. Choose another computer science category from the
+  card’s **Subject** menu.
+- **Terminal Trove** shows newly listed command-line and terminal tools.
 
 ## Follow Reddit
 
